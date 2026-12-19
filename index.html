@@ -503,7 +503,7 @@ function shrink(f) {
     i.onerror = () => res(f); i.src = u;
   });
 }
-$("ta").addEventListener("input", () => { $("cnt").textContent = $("ta").value.length + "/1000"; });
+$("ta").addEventListener("input", () => { $("cnt").textContent = $("ta").value.length + "/10000"; });
 $("fi").addEventListener("change", e => { addFiles(e.target.files, "image"); e.target.value = ""; });
 $("fv").addEventListener("change", e => { addFiles(e.target.files, "video"); e.target.value = ""; });
 $("fa").addEventListener("change", e => { addFiles(e.target.files, "audio"); e.target.value = ""; });
@@ -527,7 +527,7 @@ $("post").addEventListener("click", async () => {
     }
     const r = await sb.from("posts").insert({ text, media, yt: ytId });
     if (r.error) throw r.error;
-    $("ta").value = ""; $("yt").value = ""; $("yt").hidden = true; $("cnt").textContent = "0/1000"; picked = []; drawThumbs(); pstat.textContent = "Posted."; load();
+    $("ta").value = ""; $("yt").value = ""; $("yt").hidden = true; $("cnt").textContent = "0/10000"; picked = []; drawThumbs(); pstat.textContent = "Posted."; load();
   } catch (e) { pstat.textContent = "Could not post: " + ((e && e.message) || "please try again"); }
   $("post").disabled = false;
 });
