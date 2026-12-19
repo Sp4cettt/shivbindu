@@ -21,10 +21,10 @@ a{color:var(--rose)}
 a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 img{max-width:100%;display:block}
 /* hero */
-.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:env(safe-area-inset-top,0px) 1rem 3.5rem;background:linear-gradient(160deg,#ff6a2b,#e5301f 45%,#b5176b)}
+.hero{position:relative;overflow:visible;color:#fff;text-align:center;padding:env(safe-area-inset-top,0px) 1rem 3.5rem;background:linear-gradient(160deg,#ff6a2b,#e5301f 45%,#b5176b);z-index:20}
 .hero .bgimg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px);opacity:.38}
 .hero>*{position:relative}
-nav{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;justify-content:center;padding:1rem 0}
+nav{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;justify-content:center;padding:1rem 0;z-index:10}
 nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.98rem;padding:.5rem .25rem;display:inline-block;white-space:nowrap}
 nav a:hover{color:#ffe08a}
 .om{font-family:"Tiro Devanagari Hindi",serif;font-size:1.4rem;color:#ffe08a;margin:.5rem 0 0}
@@ -37,7 +37,7 @@ nav a:hover{color:#ffe08a}
 .btn:disabled{opacity:.5;cursor:default}
 .hero .btn+.btn{margin-left:.5rem;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.8)}
 /* content */
-main{max-width:56rem;margin:0 auto;padding:1.5rem 1rem 1rem}
+main{position:relative;z-index:1;max-width:56rem;margin:0 auto;padding:1.5rem 1rem 1rem}
 section{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;padding:1.4rem;margin:0 0 1.5rem;box-shadow:0 6px 22px rgba(194,24,91,.07);scroll-margin-top:.75rem}
 section h2::before{content:"✿ ";color:var(--rose)}
 .lead{color:var(--muted);max-width:40rem;margin-top:0}
@@ -92,8 +92,7 @@ button,.btn,.tool,select,label{touch-action:manipulation}
 .prog{height:6px;border-radius:99px;background:var(--pink);overflow:hidden;margin-top:.4rem}
 .prog i{display:block;height:100%;width:0;background:var(--rose)}
 @media (max-width:600px){
- nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:.9rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- nav::-webkit-scrollbar{display:none}
+ nav{flex-wrap:wrap;justify-content:center;gap:.5rem .8rem}
  main{padding-top:1rem}
  section{padding:1rem;border-radius:14px}
  .compose{gap:.5rem}
@@ -149,7 +148,7 @@ input.field{flex:1 1 12rem;width:auto;min-width:0;min-height:44px;font:inherit;c
     <div class="compose" id="compose" hidden>
       <img class="avatar" id="av" alt="">
       <div class="cbody">
-        <textarea id="ta" rows="3" maxlength="1000" placeholder="What is on your mind today? A thought, a Murli point, a blessing…"></textarea>
+        <textarea id="ta" rows="3" maxlength="5000" placeholder="What is on your mind today? A thought, a Murli point, a blessing…"></textarea>
         <input id="yt" type="url" placeholder="Paste a YouTube link" hidden>
         <div class="thumbs" id="thumbs"></div>
         <div class="crow">
@@ -157,7 +156,7 @@ input.field{flex:1 1 12rem;width:auto;min-width:0;min-height:44px;font:inherit;c
           <label class="tool" id="lv">🎥 Video<input type="file" id="fv" accept="video/*" hidden></label>
           <label class="tool" id="la">🎵 Audio<input type="file" id="fa" accept="audio/*,.m4a,.mp3,.aac,.wav,.ogg,.opus" hidden></label>
           <button class="tool" id="tyt" type="button">▶ YouTube</button>
-          <span class="count" id="cnt">0/1000</span>
+          <span class="count" id="cnt">0/5000</span>
           <button class="btn red" id="post" type="button">Post</button>
         </div>
         <p class="note" id="pstat" role="status"></p>
