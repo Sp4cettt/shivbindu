@@ -415,8 +415,7 @@ $("yPaste").addEventListener("click", async () => {
 
 // ---------- wall (Supabase) ----------
 // Paste the two values from your Supabase project (Project Settings > API). The anon key is meant to be public.
-const SUPABASE_URL = "https://djavtyeuvtqsrorjswrn.supabase.co", SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRqYXZ0eWV1dnRxc3Jvcmpzd3JuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NTExOTIsImV4cCI6MjExMzIyNzE5Mn0.5f9SmoRmQV2qQfFzMg672x7fd4QSayXW9GpgATb9vJU
-";
+const SUPABASE_URL = "https://djavtyeuvtqsrorjswrn.supabase.co", SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRqYXZ0eWV1dnRxc3Jvcmpzd3JuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NTExOTIsImV4cCI6MjExMzIyNzE5Mn0.5f9SmoRmQV2qQfFzMg672x7fd4QSayXW9GpgATb9vJU";
 let sb = null, canPost = false, picked = [], ytId = "";
 const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; };
 const feed = $("feed"), wnote = $("wnote"), pstat = $("pstat");
