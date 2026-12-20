@@ -148,7 +148,7 @@ input.field{flex:1 1 12rem;width:auto;min-width:0;min-height:44px;font:inherit;c
     <div class="compose" id="compose" hidden>
       <img class="avatar" id="av" alt="">
       <div class="cbody">
-        <textarea id="ta" rows="3" placeholder="What is on your mind today? A thought, a Murli point, a blessing…"></textarea>
+        <textarea id="ta" placeholder="What is on your mind today? A thought, a Murli point, a blessing…" style="resize:vertical;min-height:3rem;max-height:12rem;"></textarea>
         <input id="yt" type="url" placeholder="Paste a YouTube link" hidden>
         <div class="thumbs" id="thumbs"></div>
         <div class="crow">
@@ -205,12 +205,11 @@ input.field{flex:1 1 12rem;width:auto;min-width:0;min-height:44px;font:inherit;c
 
   <section id="songs">
     <h2>Spiritual songs</h2>
-    <p class="lead">Add links to songs you have the right to share, such as official channels, or post them on the wall.</p>
-    <div class="grid">
-      <div class="card"><h3>Song title</h3><p class="note">Artist or channel</p><a href="#" target="_blank" rel="noopener">Listen on YouTube</a></div>
-      <div class="card"><h3>Song title</h3><p class="note">Artist or channel</p><a href="#" target="_blank" rel="noopener">Listen on YouTube</a></div>
-      <div class="card"><h3>Song title</h3><p class="note">Artist or channel</p><a href="#" target="_blank" rel="noopener">Listen on YouTube</a></div>
+    <p class="lead">Your saved meditation songs - tap to play or add new ones using the controls above.</p>
+    <div id="songsGrid" class="grid">
+      <!-- Songs will be loaded dynamically here -->
     </div>
+    <p class="note" id="songsNote">Loading your songs…</p>
   </section>
 
   <section id="gallery">
@@ -414,7 +413,48 @@ $("yPaste").addEventListener("click", async () => {
 (async () => {
   try { songs = (await idb(o => o.getAll())).sort((a, b) => a.ts - b.ts); } catch (e) { memOnly = true; }
   renderList();
+  renderSongsGrid();
 })();
+
+function renderSongsGrid() {
+  const grid = $("songsGrid"), note = $("songsNote");
+  grid.innerHTML = "";
+  note.textContent = songs.length ? "" : "No songs saved yet. Add songs above.";
+  songs.forEach(x => {
+    const card = el("div", "card");
+    const title = el("h3", "", x.name || "Meditation song");
+    const artist = el("p", "note", x.type === "yt" ? "YouTube · " + (x.yt ? x.yt.slice(0, 15) + "…" : "") : "Local file");
+    const action = el("button", "tool", "▶");
+    action.type = "button";
+    action.style = "width:2rem;height:2rem;border-radius:50%;background:var(--saf);color:#fff;font-size:1.2rem;display:flex;align-items:center;justify-content:center;margin-top:.5rem";
+    action.onclick = () => {
+      songs = songs.filter(y => y !== x);
+      if (x.type === "yt") {
+        window.open("https://www.youtube.com/watch?v=" + x.yt, "_blank");
+      } else {
+        note("Playing: " + x.name);
+        playItem(x.id);
+      }
+      saveSong(x);
+      renderSongsGrid();
+    };
+    const del = el("button", "tool", "✕");
+    del.type = "button";
+    del.style = "margin-left:auto;color:var(--muted);opacity:.7";
+    del.title = "Remove";
+    del.onclick = () => {
+      songs = songs.filter(y => y !== x);
+      songs = songs.filter(y => y !== x);
+      idb(o => o.delete(x.id)).catch(() => {});
+      renderSongsGrid();
+    };
+    const wrapper = el("div");
+    wrapper.style = "display:flex;align-items:center;gap:.5rem";
+    wrapper.append(title, artist);
+    card.append(wrapper, el("div", "", action, del));
+    grid.appendChild(card);
+  });
+}
 
 // ---------- wall (Supabase) ----------
 // Paste the two values from your Supabase project (Project Settings > API). The anon key is meant to be public.
@@ -506,7 +546,17 @@ function shrink(f) {
     i.onerror = () => res(f); i.src = u;
   });
 }
-$("ta").addEventListener("input", () => { $("cnt").textContent = $("ta").value.length; });
+$("ta").addEventListener("input", () => {
+  $("cnt").textContent = $("ta").value.length;
+  $("ta").style.height = "3rem";
+  $("ta").style.height = Math.min(12, Math.max(3, $("ta").scrollHeight / 20)) + "rem";
+});
+// Auto-expand textarea on page load if it has content
+(function initTextareaHeight() {
+  const ta = $("ta");
+  ta.style.height = "3rem";
+  ta.style.height = Math.min(12, Math.max(3, ta.scrollHeight / 20)) + "rem";
+})();
 $("fi").addEventListener("change", e => { addFiles(e.target.files, "image"); e.target.value = ""; });
 $("fv").addEventListener("change", e => { addFiles(e.target.files, "video"); e.target.value = ""; });
 $("fa").addEventListener("change", e => { addFiles(e.target.files, "audio"); e.target.value = ""; });
