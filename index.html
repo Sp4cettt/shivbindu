@@ -140,6 +140,7 @@ input.field{flex:1 1 12rem;width:auto;min-width:0;min-height:44px;font:inherit;c
   <section id="wall">
     <h2>Share your light</h2>
     <p class="lead">Post a thought, a photo, a video or an audio clip, just like a tweet. Anyone who opens this page can read the wall.</p>
+    <p class="note">Note: If you get "permission denied", you need to enable INSERT access for the 'posts' table in your Supabase project (Project Settings > Database > RLS).</p>
     <div class="crow" id="auth" hidden><button class="tool" id="loginBtn" type="button">🔑 Owner login</button></div>
     <div class="card" id="loginBox" hidden>
       <div class="mrow"><input class="field" id="lEmail" type="email" autocomplete="username" placeholder="Email" aria-label="Email"><input class="field" id="lPass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button class="btn red" id="lGo" type="button">Log in</button></div>
@@ -581,7 +582,14 @@ $("post").addEventListener("click", async () => {
     const r = await sb.from("posts").insert({ text, media, yt: ytId });
     if (r.error) throw r.error;
     $("ta").value = ""; $("yt").value = ""; $("yt").hidden = true; $("cnt").textContent = "0"; picked = []; drawThumbs(); pstat.textContent = "Posted."; load();
-  } catch (e) { pstat.textContent = "Could not post: " + ((e && e.message) || "please try again"); }
+  } catch (e) {
+    const msg = e && e.message ? e.message : "please try again";
+    let errorText = "Could not post: " + msg;
+    if (msg.includes("permission") || msg.includes("permission denied")) {
+      errorText = "Post permission required. Log in as owner or check your Supabase RLS policies (enable INSERT access for anonymous users).";
+    }
+    pstat.textContent = errorText;
+  }
   $("post").disabled = false;
 });
 // owner login
